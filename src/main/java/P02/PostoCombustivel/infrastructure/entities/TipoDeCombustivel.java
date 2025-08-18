@@ -22,5 +22,5 @@ public class TipoDeCombustivel {
     private String nome;
 
     @Column(name = "preco_por_litro")
-    private BigDecimal preçoPorLitro;
+    private BigDecimal precoPorLitro;
 }
