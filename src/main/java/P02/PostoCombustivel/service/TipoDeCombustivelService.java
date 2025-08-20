@@ -10,12 +10,12 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class TiposDeCombustivelService {
+public class TipoDeCombustivelService {
 
     private final TipoDeCombustivelRepository tipoDeCombustivelRepository;
 
     // Metodo Criar e salvar no banco de dados.
-    public void criar(TipoDeCombustivel tipoDeCombustivel){
+    public void criar(TipoDeCombustivel tipoDeCombustivel) {
         tipoDeCombustivelRepository.save(tipoDeCombustivel);
     }
 
@@ -26,14 +26,14 @@ public class TiposDeCombustivelService {
     }
 
     // Metodo Buscar todos.
-    public List<TipoDeCombustivel> buscarTiposDeCombustivel(){
+    public List<TipoDeCombustivel> buscarTiposDeCombustivel() {
         return tipoDeCombustivelRepository.findAll();
     }
 
     // Metodo Deletar por ID.
     @Transactional
     public void deletarTipoDeCombustivelPorId(Integer id) {
-       tipoDeCombustivelRepository.deleteById(id);
+        tipoDeCombustivelRepository.deleteById(id);
     }
 
     // Metodo de alterar por ID e Tipo.

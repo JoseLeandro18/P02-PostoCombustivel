@@ -14,30 +14,30 @@ public class BombaDeCombustivelService {
     private final BombaDeCombustivelRepository bombaDeCombustivelRepository;
 
     // Metodo Criar e salvar no banco de dados.
-    public void criar(BombaDeCombustivel bombaDeCombustivel){
+    public void criar(BombaDeCombustivel bombaDeCombustivel) {
         bombaDeCombustivelRepository.save(bombaDeCombustivel);
     }
 
     // Metodo Buscar por ID.
-    public BombaDeCombustivel buscarBombaDeCombustivelPorId(Integer id) {
-        return bombaDeCombustivelRepository.findById(id).orElseThrow(() ->
-                new NullPointerException("Bomba não encontrada no id: " + id));
+    public BombaDeCombustivel buscarBombaDeCombustivelPorId(Integer idBomba) {
+        return bombaDeCombustivelRepository.findById(idBomba).orElseThrow(() ->
+                new NullPointerException("Bomba não encontrada no id: " + idBomba));
     }
 
     // Metodo Buscar todos.
-    public List<BombaDeCombustivel> buscarBombasDeCombustivel(){
+    public List<BombaDeCombustivel> buscarBombasDeCombustivel() {
         return bombaDeCombustivelRepository.findAll();
     }
 
     // Metodo Deletar por ID.
     @Transactional
-    public void deletarBombaDeCombustivelPorId(Integer id) {
-       bombaDeCombustivelRepository.deleteById(id);
+    public void deletarBombaDeCombustivelPorId(Integer idBomba) {
+        bombaDeCombustivelRepository.deleteById(idBomba);
     }
 
     // Metodo de alterar por ID e Tipo.
-    public void alterarBombaDeCombustivel(Integer id, BombaDeCombustivel bombaDeCombustivel) {
-        BombaDeCombustivel bomba = buscarBombaDeCombustivelPorId(id);
+    public void alterarBombaDeCombustivel(Integer idBomba, BombaDeCombustivel bombaDeCombustivel) {
+        BombaDeCombustivel bomba = buscarBombaDeCombustivelPorId(idBomba);
         bombaDeCombustivel.setId(bomba.getId());
         bombaDeCombustivelRepository.save(bombaDeCombustivel);
     }

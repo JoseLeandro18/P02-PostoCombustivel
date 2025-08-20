@@ -2,7 +2,6 @@ package P02.PostoCombustivel.infrastructure.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.Id;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -15,6 +14,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Builder
 public class Abastecimento {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
